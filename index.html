@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harat - prezentacje i materiały</title>
+<meta name="description" content="Prezentacje, wykłady i małe aplikacje Łukasza Harata - architektura, urbanistyka, soundscape, kultura miejska.">
+<style>
+  :root {
+    --bg: #f3f1ec;
+    --ink: #141414;
+    --muted: #77736b;
+    --line: #d6d2c8;
+    --accent: #ff4d1c;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121212; --ink: #ecebe6; --muted: #8d8a83; --line: #2c2b28; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.45 var(--sans);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;
+           border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+  h1 { margin: 0; font-size: clamp(48px, 11vw, 132px); line-height: .85; letter-spacing: -.045em; font-weight: 700; }
+  h1 span { color: var(--accent); }
+  .lead { margin: 0; max-width: 280px; font-size: 14px; color: var(--muted); text-align: right; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .tools input {
+    flex: 1 1 220px; min-width: 0; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line);
+    background: transparent; color: var(--ink); font: inherit; outline: none;
+  }
+  .tools input:focus { border-color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font: 12px/1 var(--mono); text-transform: lowercase; padding: 7px 10px; border: 1px solid var(--line);
+    border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .year { font: 12px/1 var(--mono); color: var(--muted); padding: 36px 0 8px; letter-spacing: .08em; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a {
+    display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 20px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none;
+  }
+  li a:hover .title, li a:focus-visible .title { color: var(--accent); }
+  .date { font: 13px/1.4 var(--mono); color: var(--muted); }
+  .title { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; transition: color .15s; }
+  .meta { grid-column: 2; font-size: 14px; color: var(--muted); }
+  .kind { font: 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+  .kind.apka { border-color: var(--accent); color: var(--accent); }
+  .empty { padding: 40px 0; color: var(--muted); }
+
+  footer { margin-top: 64px; font: 12px/1.6 var(--mono); color: var(--muted); }
+  footer a { color: inherit; }
+
+  @media (max-width: 640px) {
+    header { grid-template-columns: 1fr; }
+    .lead { text-align: left; }
+    li a { grid-template-columns: 1fr auto; }
+    .date { grid-column: 1 / -1; }
+    .meta { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>harat<span>/</span><br>materiały</h1>
+    <p class="lead">Prezentacje, wykłady i małe aplikacje - architektura, urbanistyka, soundscape, kultura miejska.</p>
+  </header>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Szukaj: tytuł, miejsce, tag…" aria-label="Szukaj">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="list"></main>
+
+  <footer>
+    Łukasz Harat · Katowice · <a href="https://github.com/HARAT-HUB/materialy">kod na GitHubie</a>
+  </footer>
+</div>
+
+<script src="materialy.js"></script>
+<script>
+(function () {
+  var items = (window.MATERIALY || []).slice().sort(function (a, b) {
+    return String(b.data || "").localeCompare(String(a.data || ""));
+  });
+  var state = { q: "", filter: "wszystko" };
+  var listEl = document.getElementById("list");
+  var chipsEl = document.getElementById("chips");
+  var qEl = document.getElementById("q");
+
+  // filtry: typ + tagi
+  var filters = ["wszystko"];
+  if (items.some(function (i) { return i.typ === "prezentacja"; })) filters.push("prezentacje");
+  if (items.some(function (i) { return i.typ === "apka"; })) filters.push("apki");
+  var tags = {};
+  items.forEach(function (i) { (i.tagi || []).forEach(function (t) { tags[t] = true; }); });
+  filters = filters.concat(Object.keys(tags).sort(function (a, b) { return a.localeCompare(b, "pl"); }));
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    var p = String(d).split("-");
+    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : p.length === 2 ? p[1] + "." + p[0] : d;
+  }
+  function matches(i) {
+    var f = state.filter;
+    if (f === "prezentacje" && i.typ !== "prezentacja") return false;
+    if (f === "apki" && i.typ !== "apka") return false;
+    if (f !== "wszystko" && f !== "prezentacje" && f !== "apki" && (i.tagi || []).indexOf(f) < 0) return false;
+    if (!state.q) return true;
+    var hay = [i.tytul, i.gdzie, i.opis, (i.tagi || []).join(" ")].join(" ").toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+
+  function renderChips() {
+    chipsEl.innerHTML = filters.map(function (f) {
+      return '<button class="chip" type="button" data-f="' + esc(f) + '" aria-pressed="' + (state.filter === f) + '">' + esc(f) + "</button>";
+    }).join("");
+  }
+  function renderList() {
+    var shown = items.filter(matches);
+    if (!shown.length) { listEl.innerHTML = '<p class="empty">Nic tu nie ma. Jeszcze.</p>'; return; }
+    var html = "", year = null;
+    shown.forEach(function (i) {
+      var y = String(i.data || "").slice(0, 4) || "bez daty";
+      if (y !== year) { if (year !== null) html += "</ul>"; html += '<div class="year">' + esc(y) + "</div><ul>"; year = y; }
+      var meta = [i.gdzie, i.opis].filter(Boolean).map(esc).join(" - ");
+      var ext = /^https?:/.test(i.link || "");
+      html += '<li><a href="' + esc(i.link) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" +
+        '<span class="date">' + esc(fmtDate(i.data)) + "</span>" +
+        '<span class="title">' + esc(i.tytul) + "</span>" +
+        '<span class="kind ' + esc(i.typ) + '">' + esc(i.typ) + "</span>" +
+        (meta ? '<span class="meta">' + meta + "</span>" : "") +
+        "</a></li>";
+    });
+    listEl.innerHTML = html + "</ul>";
+  }
+
+  chipsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.filter = b.getAttribute("data-f"); renderChips(); renderList();
+  });
+  qEl.addEventListener("input", function () { state.q = qEl.value.trim(); renderList(); });
+
+  renderChips(); renderList();
+})();
+</script>
+</body>
+</html>
