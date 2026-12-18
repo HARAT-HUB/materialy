@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>harat - materiały</title>
 <meta name="description" content="Prezentacje, materiały do druku i małe narzędzia - Łukasz Harat.">
-<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="wspolne/styl.css">
 </head>
 <body>
 <main class="wrap">
@@ -16,7 +16,7 @@
 
   <p class="intro">Prezentacje, materiały do druku i małe narzędzia. Miasto, architektura, kultura, organizacje.</p>
 
-  <div id="list"></div>
+  <div id="list" data-root="./"></div>
 
   <footer class="foot muted">
     <span>Łukasz Harat</span>
@@ -25,27 +25,6 @@
 </main>
 
 <script src="materialy.js"></script>
-<script>
-(function () {
-  var Z = window.ZESTAWY || {}, M = window.MATERIALY || [];
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function row(i) {
-    return '<li><a class="row" href="' + esc(i.link) + '">' +
-      '<span class="t">' + esc(i.tytul) + '</span>' +
-      '<span class="m">' + esc([i.typ, i.rok].filter(Boolean).join(" · ")) + '</span>' +
-      (i.opis ? '<span class="d">' + esc(i.opis) + '</span>' : '') +
-      '</a></li>';
-  }
-  var html = "";
-  Object.keys(Z).forEach(function (k) {
-    var items = M.filter(function (i) { return i.zestaw === k; });
-    if (!items.length) return;
-    html += '<section class="group"><h2><a href="' + esc(Z[k].link) + '">' + esc(Z[k].nazwa) + '</a><span class="count">' + items.length + '</span></h2><ul>' + items.map(row).join("") + '</ul></section>';
-  });
-  var loose = M.filter(function (i) { return !i.zestaw || !Z[i.zestaw]; });
-  if (loose.length) html += '<section class="group"><h2>Inne</h2><ul>' + loose.map(row).join("") + '</ul></section>';
-  document.getElementById("list").innerHTML = html || '<p class="muted">Nic tu jeszcze nie ma.</p>';
-})();
-</script>
+<script src="wspolne/lista.js"></script>
 </body>
 </html>

@@ -10,12 +10,19 @@
 //   opis    - jedno zdanie (opcjonalnie)
 //   link    - ścieżka do folderu, w którym jest index.html
 //   zestaw  - klucz zestawu (opcjonalnie)
+//
+// Linki są liczone od katalogu głównego strony (bez "/" na początku).
 
 window.ZESTAWY = {
   "tkanki-kultury": {
     nazwa: "Tkanki Kultury",
     opis: "Spotkania sieciujące osób z kultury i branży kreatywnej. Prezentacje i materiały do druku.",
     link: "tkanki-kultury/"
+  },
+  "inkubator-kultury-miejskiej": {
+    nazwa: "Inkubator Kultury Miejskiej",
+    opis: "Dwudniowe warsztaty projektowe Fundacji antyRAMA: od pomysłu i celu do promocji działań.",
+    link: "inkubator-kultury-miejskiej/"
   }
 };
 
