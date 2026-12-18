@@ -3,11 +3,14 @@
 //   <script>window.POKAZ = { tytul: "…", slajdy: 176, folder: "slajdy/", rozszerzenie: "jpg", powrot: "../" };</script>
 //   <script src="../../wspolne/pokaz.js"></script>
 // i obrazki slajdy/001.jpg, 002.jpg, … (numeracja trzycyfrowa).
+// Albo jeden samowystarczalny plik: window.POKAZ.obrazy = ["data:image/webp;base64,…", …]
+// (tak są zbudowane prezentacje Inkubatora - patrz narzedzia/obrazki-do-html.py).
 // Sterowanie: ← → spacja, klik, swipe, F = pełny ekran, G = siatka slajdów, Home/End.
 (function () {
   var P = window.POKAZ || {};
-  var n = P.slajdy || 0, folder = P.folder || "slajdy/", ext = P.rozszerzenie || "jpg";
-  var src = function (i) { return folder + String(i + 1).padStart(3, "0") + "." + ext; };
+  // Slajdy jako osobne pliki (folder) albo wbudowane w HTML (P.obrazy = lista data-URI).
+  var n = P.obrazy ? P.obrazy.length : (P.slajdy || 0), folder = P.folder || "slajdy/", ext = P.rozszerzenie || "jpg";
+  var src = function (i) { return P.obrazy ? P.obrazy[i] : folder + String(i + 1).padStart(3, "0") + "." + ext; };
   if (P.tytul) document.title = P.tytul;
 
   var css = document.createElement("style");
