@@ -15,11 +15,20 @@
 window.MATERIALY = [
   {
     typ: "prezentacja",
-    tytul: "Przykładowa prezentacja",
-    data: "2026-12-18",
-    gdzie: "Katowice",
-    opis: "Szablon do podmiany - pokazuje, jak wygląda wpis i folder prezentacji.",
-    tagi: ["szablon"],
-    link: "prezentacje/przyklad/"
+    tytul: "Narzędziownik - cyfrowe zaplecze pracy w kulturze",
+    data: "2026",
+    gdzie: "Tkanki Kultury",
+    opis: "Warsztat: 6 grzechów cyfrowego zaplecza, poziomy dojrzałości cyfrowej, dyfuzja innowacji, zasada 30-60-90 i pakiety narzędzi.",
+    tagi: ["tkanki kultury", "narzędzia", "ngo"],
+    link: "prezentacje/tkanki-kultury-narzedziownik/"
+  },
+  {
+    typ: "prezentacja",
+    tytul: "Tkanki Kultury - otwarty networking",
+    data: "2026",
+    gdzie: "Tkanki Kultury",
+    opis: "Scenariusz spotkania sieciującego osób z kultury i branży kreatywnej.",
+    tagi: ["tkanki kultury", "networking", "ngo"],
+    link: "prezentacje/tkanki-kultury-spotkanie/"
   }
 ];
