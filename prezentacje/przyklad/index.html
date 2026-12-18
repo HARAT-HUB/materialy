@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykładowa prezentacja</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #141414; color: #f3f1ec; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; padding: 8vw; }
+  .slide.on { display: flex; }
+  h1 { font-size: 9vw; line-height: .9; letter-spacing: -.04em; margin: 0; }
+  p { font-size: 2.4vw; max-width: 60ch; color: #b9b5ad; }
+  .ui { position: fixed; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; font: 12px ui-monospace, Menlo, monospace; color: #77736b; }
+  .ui a { color: inherit; }
+</style>
+</head>
+<body>
+<section class="slide on"><h1>Przykładowa<br>prezentacja</h1><p>To jest szablon. Podmień ten folder na swoją prezentację w HTML - ważne tylko, żeby w środku był plik index.html.</p></section>
+<section class="slide"><h1>Strzałki,<br>spacja</h1><p>Przewijanie: → / ← albo spacja. F - pełny ekran.</p></section>
+<section class="slide"><h1>Koniec</h1><p>Powrót do listy - link na dole.</p></section>
+<div class="ui"><a href="../../">← wszystkie materiały</a><span id="n"></span></div>
+<script>
+  var s = document.querySelectorAll(".slide"), i = 0, n = document.getElementById("n");
+  function go(k) { s[i].classList.remove("on"); i = Math.max(0, Math.min(s.length - 1, k)); s[i].classList.add("on"); n.textContent = (i + 1) + " / " + s.length; }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") go(i + 1);
+    if (e.key === "ArrowLeft" || e.key === "PageUp") go(i - 1);
+    if (e.key === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest("a")) go(i + 1); });
+  go(0);
+</script>
+</body>
+</html>
