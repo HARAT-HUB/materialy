@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test cyfrowych potrzeb organizacji | NGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* =========================================================
+   TEST CYFROWYCH POTRZEB ORGANIZACJI
+   Treść testu jest w obiekcie TEST w skrypcie na dole pliku -
+   tam zmieniasz pytania, obszary, opisy i interpretację.
+   Na ekranie: klikasz oceny, sumy i ranking liczą się same.
+   Druk: A4 pionowo, skala 100%. Puste pola drukują się jako puste.
+   ========================================================= */
+:root { --ink: #1d1d1b; --muted: #6b6b66; --line: #cfcfca; --soft: #f1f1ee; --dark: #1d1d1b; --hi: #e9f5ef; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 10pt/1.45 Arimo, Arial, Helvetica, sans-serif; color: var(--ink); background: #e9e9e5; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #fafaf8; border-bottom: 1px solid var(--line); font-size: 13px; }
+.bar a { color: var(--muted); text-decoration: none; margin-right: auto; }
+.bar button { font: 600 12px Arimo, Arial, sans-serif; padding: 7px 11px; border: 1px solid var(--ink); background: #fff; border-radius: 4px; cursor: pointer; color: var(--ink); }
+.bar button.primary { background: var(--ink); color: #fff; }
+
+.pages { display: flex; flex-direction: column; align-items: center; gap: 10mm; padding: 10mm 0 20mm; }
+.page { width: 210mm; min-height: 297mm; background: #fff; padding: 16mm 15mm 18mm; position: relative; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+.page footer { position: absolute; left: 0; right: 0; bottom: 8mm; text-align: center; font-size: 8pt; color: var(--muted); }
+
+h1 { font-size: 13pt; text-align: center; letter-spacing: .02em; margin: 0 0 3mm; }
+.sub { text-align: center; color: var(--muted); margin: 0 0 9mm; }
+h2 { font-size: 10pt; margin: 8mm 0 1mm; }
+h2:first-child { margin-top: 0; }
+.q { font-style: italic; color: var(--muted); margin: 0 0 2.5mm; }
+.box { background: var(--hi); border: 1px solid #cfe7da; padding: 3mm 4mm; margin: 0 0 9mm; }
+.box.grey { background: var(--soft); border-color: var(--line); }
+.box b { display: block; margin-bottom: 1.5mm; }
+ul, ol { margin: 1mm 0 7mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+.ident { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 0 0 8mm; }
+.ident label { display: block; font-size: 8pt; color: var(--muted); }
+.ident input { width: 100%; border: 0; border-bottom: 1px solid var(--line); font: 10pt Arimo, Arial, sans-serif; padding: 1mm 0; background: transparent; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid var(--line); padding: 2mm 2.5mm; text-align: left; vertical-align: middle; }
+thead th { background: #e7e7e3; font-weight: 700; }
+thead.dark th { background: var(--dark); color: #fff; border-color: var(--dark); }
+.scale { table-layout: fixed; }
+.scale td { text-align: center; height: 13mm; }
+.scale th { text-align: center; }
+td.nr { width: 14mm; font-weight: 700; }
+td.score { width: 38mm; padding: 1mm 2mm; }
+tr.sum td { background: var(--soft); font-weight: 700; height: 9mm; }
+.need { font-weight: 700; color: #4d4d49; margin: 1.5mm 0 0; font-size: 9pt; }
+
+.dots { display: flex; gap: 1.5mm; }
+.dots button { width: 6mm; height: 6mm; border: 1px solid var(--line); background: #fff; border-radius: 50%; font: 600 8pt Arimo, Arial, sans-serif; color: var(--muted); cursor: pointer; padding: 0; }
+.dots button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.val { display: none; font-weight: 700; text-align: center; }
+
+.results td { height: 12mm; }
+.results td.c { text-align: center; font-weight: 700; }
+tr.top td { background: var(--hi); }
+.decision td:first-child { width: 45%; background: var(--soft); font-weight: 700; }
+.decision td { height: 10mm; }
+.decision textarea { width: 100%; border: 0; resize: none; font: 10pt Arimo, Arial, sans-serif; background: transparent; min-height: 8mm; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff; }
+  .bar { display: none; }
+  .pages { display: block; padding: 0; }
+  .page { box-shadow: none; height: 297mm; overflow: hidden; break-after: page; page-break-after: always; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .dots { display: none; }
+  .val { display: block; }
+  .ident input::placeholder { color: transparent; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 820px) {
+  .page { width: 100%; min-height: 0; padding: 8mm 5mm 16mm; }
+  .pages { gap: 4mm; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">← Tkanki Kultury</a>
+  <button id="wyczysc">Wyczyść odpowiedzi</button>
+  <button class="primary" onclick="window.print()">Drukuj / PDF</button>
+</div>
+<div class="pages" id="pages"></div>
+
+<script>
+// =====================================================================
+// TREŚĆ TESTU - edytuj tutaj
+// =====================================================================
+var TEST = {
+  tytul: "TEST CYFROWYCH POTRZEB ORGANIZACJI",
+  podtytul: "Rozbudowana karta diagnostyczna dla NGO: narzędzia, procesy, komunikacja, dane i nawyki pracy",
+  stopka: "Test cyfrowych potrzeb organizacji | NGO",
+  cel: "To nie jest test „którą aplikację wybrać?”. To szybka diagnoza tego, jaki typ cyfrowej potrzeby dominuje w organizacji: komunikacja, zadania, pliki, dostępy, procesy, relacje, dane albo adopcja narzędzi.",
+  podstawy: [
+    "NTEN & Heller Consulting, 2024 Nonprofit Digital Investments Report: skuteczność technologii zależy nie tylko od budżetu, lecz od priorytetów, planowania, szkoleń, danych i praktyk organizacyjnych.",
+    "CISA, Multifactor Authentication guidance: bezpieczeństwo dostępu wymaga więcej niż samych haseł; MFA ogranicza ryzyko nieautoryzowanego dostępu.",
+    "Everett Rogers, Diffusion of Innovations: wdrażanie technologii zależy od różnych typów użytkowników i tempa adopcji zmian."
+  ],
+  jakKorzystac: [
+    "Każda osoba albo mała grupa ocenia 32 zdania w skali od 1 do 5.",
+    "Wyniki sumuje się osobno dla obszarów A-H.",
+    "Najwyższy wynik pokazuje główny typ potrzeby organizacyjnej.",
+    "Dwa najwyższe wyniki warto potraktować jako priorytet wdrożeniowy na najbliższe 30-90 dni.",
+    "Jeżeli wszędzie wychodzą wysokie wyniki, nie zaczynajcie od narzędzi. Zacznijcie od najczęściej powtarzającego się bólu codziennej pracy."
+  ],
+  skala: ["nie dotyczy / prawie nigdy", "rzadko", "czasem", "często", "bardzo często / mocno nas boli"],
+  instrukcja: "Przy każdym zdaniu wpisz ocenę 1-5. Nie oceniaj ambicji organizacji, tylko codzienną praktykę. Jeżeli coś zdarza się rzadko, ale powoduje duży chaos, możesz dać wyższą ocenę.",
+  obszary: [
+    { id: "A", nazwa: "Komunikacja i decyzje", pytanie: "Czy wiadomo, gdzie rozmawiamy, gdzie zapadają decyzje i gdzie można do nich wrócić?",
+      zdania: ["Ważne ustalenia rozchodzą się po kilku kanałach: mail, Messenger, WhatsApp, telefon, spotkania.",
+               "Po czasie trudno ustalić, jaka decyzja była ostateczna.",
+               "Nie mamy jasnej zasady: co załatwiamy mailem, co komunikatorem, a co na spotkaniu.",
+               "Często wracamy do spraw, które były już wcześniej omówione, bo nikt nie wie, gdzie zapisano ustalenia."],
+      potrzeba: "uporządkowanie kanałów komunikacji, miejsc podejmowania decyzji i zasad zapisywania ustaleń." },
+    { id: "B", nazwa: "Zadania i odpowiedzialność", pytanie: "Czy każde ustalenie zamienia się w zadanie, termin i właściciela?",
+      zdania: ["Po spotkaniach nie zawsze wiadomo, kto konkretnie odpowiada za dalszy krok.",
+               "Zadania często istnieją w rozmowie, ale nie trafiają do żadnego wspólnego systemu.",
+               "Status spraw trzeba ustalać poprzez dopytywanie ludzi, zamiast sprawdzić go w jednym miejscu.",
+               "Część zadań znika, bo nikt nie przejął ich formalnie na siebie."],
+      potrzeba: "prosty system zadań, odpowiedzialności, terminów i statusów." },
+    { id: "C", nazwa: "Pliki, wiedza i archiwum", pytanie: "Czy organizacja wie, gdzie jest aktualna wiedza i materiały do ponownego użycia?",
+      zdania: ["Szukamy plików, które „na pewno są na dysku”, ale nikt nie wie gdzie.",
+               "Trudno stwierdzić, która wersja dokumentu jest aktualna.",
+               "Foldery powstawały przez lata i każdy układał je po swojemu.",
+               "Materiały z poprzednich projektów trudno odzyskać i wykorzystać ponownie."],
+      potrzeba: "architektura informacji, zasady folderów, nazewnictwo plików, wersjonowanie i archiwum projektów." },
+    { id: "D", nazwa: "Dostępy, bezpieczeństwo i dane", pytanie: "Czy organizacja panuje nad kontami, hasłami, uprawnieniami i danymi?",
+      zdania: ["Nie zawsze wiadomo, kto ma login albo hasło do ważnego konta.",
+               "Część kont organizacji działa na prywatnych adresach mailowych konkretnych osób.",
+               "Nie mamy jasnej procedury odbierania dostępów, kiedy ktoś kończy współpracę.",
+               "Nie wszędzie, gdzie to możliwe, mamy włączone dodatkowe zabezpieczenia, np. MFA / 2FA."],
+      potrzeba: "higiena dostępów, menedżer haseł, role, uprawnienia, MFA/2FA i procedura offboardingu." },
+    { id: "E", nazwa: "Procesy i automatyzacja", pytanie: "Czy powtarzalne działania są opisane, uproszczone i możliwe do odciążenia?",
+      zdania: ["W każdym projekcie od nowa wymyślamy podobne listy, maile, formularze albo checklisty.",
+               "Ręcznie przepisujemy dane między formularzem, arkuszem, mailem, listą obecności albo raportem.",
+               "Powtarzalne działania zależą od pamięci jednej osoby, a nie od opisanej procedury.",
+               "Nie mamy ustalonej ścieżki: pomysł → realizacja → komunikacja → rozliczenie → archiwum."],
+      potrzeba: "opisanie procesu, szablony, checklisty, formularze, integracje i automatyzacje." },
+    { id: "F", nazwa: "Relacje, kontakty i CRM", pytanie: "Czy organizacja ma wspólną pamięć relacji z uczestnikami, partnerami, mediami i darczyńcami?",
+      zdania: ["Kontakty do partnerów, mediów, uczestników albo darczyńców są rozproszone po prywatnych skrzynkach i telefonach.",
+               "Nie wiemy łatwo, kto był uczestnikiem poprzednich działań albo z kim już współpracowaliśmy.",
+               "Historia kontaktu z ważnymi osobami lub instytucjami nie jest zapisana w jednym miejscu.",
+               "Trudno zrobić segmentację kontaktów, np. media, partnerzy, uczestnicy, wolontariusze, darczyńcy."],
+      potrzeba: "baza kontaktów, proste CRM, segmentacja i zasady aktualizacji relacji." },
+    { id: "G", nazwa: "Dane, ewaluacja i raportowanie", pytanie: "Czy organizacja zbiera dane tak, żeby można było z nich korzystać, raportować i podejmować decyzje?",
+      zdania: ["Dane z działań zbieramy, ale później trudno je połączyć lub porównać.",
+               "Raporty i sprawozdania wymagają ręcznego szukania informacji w wielu miejscach.",
+               "Nie mamy wspólnych wskaźników, które regularnie śledzimy.",
+               "Wnioski z ewaluacji nie zawsze wracają do planowania kolejnych działań."],
+      potrzeba: "uporządkowanie danych, wskaźników, formularzy, ewaluacji i raportowania." },
+    { id: "H", nazwa: "Adopcja, szkolenia i kultura używania narzędzi", pytanie: "Czy zespół naprawdę używa narzędzi tak, jak zakładamy?",
+      zdania: ["Zdarzało nam się wdrożyć narzędzie, a potem stopniowo przestać z niego korzystać.",
+               "Nie mamy krótkich instrukcji ani wspólnych zasad korzystania z kluczowych narzędzi.",
+               "Nowe osoby uczą się systemu pracy głównie przez dopytywanie innych.",
+               "Część osób w zespole czuje, że nowe narzędzia oznaczają dodatkową pracę, a nie realne ułatwienie."],
+      potrzeba: "zasady używania, szkolenie, onboarding, mikroinstrukcje, ambasadorzy zmiany i realistyczne tempo wdrożenia." }
+  ],
+  // Które obszary trafiają na którą stronę A4 (po stronie wstępnej, przed kartą wyników)
+  strony: [["A", "B"], ["C", "D", "E"], ["F", "G", "H"]],
+  interpretacja: [
+    [4, 7, "obszar działa względnie dobrze albo nie jest teraz priorytetem"],
+    [8, 11, "problem pojawia się, ale nie musi być pierwszym wdrożeniem"],
+    [12, 15, "wysoki ból: warto zaplanować usprawnienie"],
+    [16, 20, "krytyczny ból: priorytet na najbliższe 30-90 dni"]
+  ],
+  poziomy: ["niski", "umiarkowany", "wysoki", "krytyczny"],
+  decyzja: [
+    "Najwyższy wynik wyszedł w obszarze:",
+    "Największy konkretny ból codziennej pracy:",
+    "Jedna zasada, którą musimy ustalić:",
+    "Jeden nawyk, który musimy zbudować:",
+    "Jedno narzędzie, które może to wesprzeć:",
+    "Pierwszy krok w ciągu 30 dni:"
+  ]
+};
+// =====================================================================
+
+var KLUCZ = "tk-test-cyfrowy-v1";
+var stan = (function () { try { return JSON.parse(localStorage.getItem(KLUCZ)) || {}; } catch (e) { return {}; } })();
+stan.o = stan.o || {}; stan.d = stan.d || {}; stan.i = stan.i || {};
+function zapisz() { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+var stopka = '<footer>' + esc(TEST.stopka) + '</footer>';
+
+function obszarHTML(o) {
+  return '<h2>' + o.id + '. ' + esc(o.nazwa) + '</h2><p class="q">' + esc(o.pytanie) + '</p>' +
+    '<table><thead><tr><th>Nr</th><th>Zdanie diagnostyczne</th><th>Ocena 1-5</th></tr></thead><tbody>' +
+    o.zdania.map(function (z, i) {
+      var k = o.id + (i + 1);
+      return '<tr><td class="nr">' + k + '</td><td>' + esc(z) + '</td><td class="score"><div class="dots" data-k="' + k + '">' +
+        [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join("") +
+        '</div><div class="val" data-v="' + k + '"></div></td></tr>';
+    }).join("") +
+    '<tr class="sum"><td colspan="2">Suma punktów w obszarze ' + o.id + ':</td><td class="c" data-s="' + o.id + '" style="text-align:center"></td></tr></tbody></table>' +
+    '<p class="need">Potrzeba: ' + esc(o.potrzeba) + '</p>';
+}
+
+function buduj() {
+  var T = TEST, h = "";
+  // strona 1
+  h += '<section class="page"><h1>' + esc(T.tytul) + '</h1><p class="sub">' + esc(T.podtytul) + '</p>' +
+    '<div class="ident"><div><label>Organizacja / zespół</label><input data-i="org" placeholder="wpisz"></div><div><label>Data</label><input data-i="data" placeholder="wpisz"></div></div>' +
+    '<div class="box"><b>Cel narzędzia</b>' + esc(T.cel) + '</div>' +
+    '<b>Na czym opiera się test?</b><ul>' + T.podstawy.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' +
+    '<b>Jak korzystać z testu na spotkaniu?</b><ol>' + T.jakKorzystac.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ol>' +
+    '<b>Skala odpowiedzi</b><table class="scale" style="margin-top:2mm"><thead class="dark"><tr>' + T.skala.map(function (_, i) { return '<th>' + (i + 1) + '</th>'; }).join("") +
+    '</tr></thead><tbody><tr>' + T.skala.map(function (s) { return '<td>' + esc(s) + '</td>'; }).join("") + '</tr></tbody></table>' + stopka + '</section>';
+  // strony z pytaniami
+  T.strony.forEach(function (ids, si) {
+    h += '<section class="page">' + (si === 0 ? '<h2>CZĘŚĆ 1. Test właściwy</h2><div class="box grey"><b>Instrukcja dla uczestników</b>' + esc(T.instrukcja) + '</div>' : '') +
+      ids.map(function (id) { return obszarHTML(T.obszary.filter(function (o) { return o.id === id; })[0]); }).join("") + stopka + '</section>';
+  });
+  // karta wyników
+  h += '<section class="page"><h2>CZĘŚĆ 2. Karta wyników</h2><table class="results"><thead class="dark"><tr><th>Obszar</th><th>Suma 4-20</th><th>Poziom bólu</th><th>Miejsce w rankingu</th><th>Notatka</th></tr></thead><tbody>' +
+    T.obszary.map(function (o) {
+      return '<tr data-r="' + o.id + '"><td><b>' + o.id + '. ' + esc(o.nazwa) + '</b></td><td class="c" data-rs="' + o.id + '"></td><td data-rp="' + o.id + '"></td><td class="c" data-rr="' + o.id + '"></td><td></td></tr>';
+    }).join("") + '</tbody></table>' +
+    '<table style="margin-top:8mm"><thead><tr><th>Wynik</th><th>Interpretacja</th></tr></thead><tbody>' +
+    T.interpretacja.map(function (r) { return '<tr><td><b>' + r[0] + '-' + r[1] + '</b></td><td>' + esc(r[2]) + '</td></tr>'; }).join("") + '</tbody></table>' +
+    '<h2 style="margin-top:9mm">CZĘŚĆ 3. Mini-decyzja po teście</h2><table class="decision"><tbody>' +
+    T.decyzja.map(function (d, i) { return '<tr><td>' + esc(d) + '</td><td><textarea rows="1" data-d="' + i + '"></textarea></td></tr>'; }).join("") +
+    '</tbody></table>' + stopka + '</section>';
+  document.getElementById("pages").innerHTML = h;
+}
+
+function przelicz() {
+  document.querySelectorAll(".dots").forEach(function (d) {
+    var k = d.getAttribute("data-k"), v = stan.o[k];
+    d.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-n") === v); });
+    document.querySelector('[data-v="' + k + '"]').textContent = v || "";
+  });
+  var sumy = TEST.obszary.map(function (o) {
+    var n = 0, s = 0;
+    o.zdania.forEach(function (_, i) { var v = stan.o[o.id + (i + 1)]; if (v) { n++; s += v; } });
+    return { id: o.id, s: s, pelne: n === o.zdania.length, n: n };
+  });
+  var komplet = sumy.filter(function (x) { return x.pelne; }).slice().sort(function (a, b) { return b.s - a.s; });
+  sumy.forEach(function (x) {
+    var txt = x.n ? String(x.s) : "";
+    document.querySelector('[data-s="' + x.id + '"]').textContent = txt;
+    document.querySelector('[data-rs="' + x.id + '"]').textContent = txt;
+    var poz = "";
+    if (x.pelne) TEST.interpretacja.forEach(function (r, i) { if (x.s >= r[0] && x.s <= r[1]) poz = TEST.poziomy[i]; });
+    document.querySelector('[data-rp="' + x.id + '"]').textContent = poz;
+    var miejsce = komplet.length ? komplet.findIndex(function (y) { return y.id === x.id; }) : -1;
+    if (miejsce >= 0) miejsce = komplet.filter(function (y) { return y.s > x.s; }).length + 1;
+    document.querySelector('[data-rr="' + x.id + '"]').textContent = miejsce > 0 ? miejsce : "";
+    document.querySelector('tr[data-r="' + x.id + '"]').classList.toggle("top", miejsce > 0 && miejsce <= 2);
+  });
+  var pierwszy = document.querySelector('[data-d="0"]');
+  if (komplet.length === TEST.obszary.length && !stan.d[0]) {
+    var best = TEST.obszary.filter(function (o) { return o.id === komplet[0].id; })[0];
+    pierwszy.placeholder = best.id + ". " + best.nazwa;
+  } else pierwszy.placeholder = "";
+}
+
+buduj();
+document.querySelectorAll("[data-d]").forEach(function (t) { t.value = stan.d[t.getAttribute("data-d")] || ""; });
+document.querySelectorAll("[data-i]").forEach(function (t) { t.value = stan.i[t.getAttribute("data-i")] || ""; });
+przelicz();
+
+document.getElementById("pages").addEventListener("click", function (e) {
+  var b = e.target.closest(".dots button"); if (!b) return;
+  var k = b.parentNode.getAttribute("data-k"), n = +b.getAttribute("data-n");
+  stan.o[k] = stan.o[k] === n ? undefined : n; zapisz(); przelicz();
+});
+document.getElementById("pages").addEventListener("input", function (e) {
+  var t = e.target;
+  if (t.hasAttribute("data-d")) stan.d[t.getAttribute("data-d")] = t.value;
+  if (t.hasAttribute("data-i")) stan.i[t.getAttribute("data-i")] = t.value;
+  zapisz(); przelicz();
+});
+document.getElementById("wyczysc").onclick = function () {
+  if (!confirm("Wyczyścić wszystkie odpowiedzi w tej przeglądarce?")) return;
+  stan = { o: {}, d: {}, i: {} }; zapisz();
+  document.querySelectorAll("[data-d],[data-i]").forEach(function (t) { t.value = ""; });
+  przelicz();
+};
+</script>
+</body>
+</html>
