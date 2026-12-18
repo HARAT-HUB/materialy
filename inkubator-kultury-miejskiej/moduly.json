@@ -2,20 +2,13 @@
  "zrodlo": "Figma: plik ikm, eksport ramek PNG 1x",
  "moduly": [
   {
-   "slug": "otwarcie",
-   "tytul": "Otwarcie: tytuł, antyRAMA, finansowanie",
-   "opis": "Plansze otwierające każdy dzień warsztatów.",
+   "slug": "organizacyjne",
+   "tytul": "Plansze organizacyjne",
+   "opis": "Otwarcie (tytuł, antyRAMA, finansowanie: slajdy 1-3), harmonogramy i przerwy (4-12), karta projektu (13).",
    "ramki": [
     "intro 1",
     "intro 15",
-    "intro 16"
-   ]
-  },
-  {
-   "slug": "harmonogramy",
-   "tytul": "Harmonogramy i przerwy",
-   "opis": "Harmonogram dnia 1 i dnia 2 oraz plansze przerw.",
-   "ramki": [
+    "intro 16",
     "intro 2",
     "intro 3",
     "intro 5",
@@ -24,7 +17,8 @@
     "intro 20",
     "intro 58",
     "intro 14",
-    "intro 59"
+    "intro 59",
+    "intro 60"
    ]
   },
   {
@@ -372,14 +366,6 @@
     "Frame 225",
     "Frame 226"
    ]
-  },
-  {
-   "slug": "karta-projektu",
-   "tytul": "Karta projektu",
-   "opis": "Ćwiczenie zamykające: karta projektu.",
-   "ramki": [
-    "intro 60"
-   ]
   }
  ],
  "zestawienia": [
@@ -388,7 +374,7 @@
    "tytul": "Dzień 1 - projekt i cel",
    "opis": "Całość pierwszego dnia złożona z modułów.",
    "moduly": [
-    "otwarcie",
+    "organizacyjne:1-3",
     "czym-jest-projekt",
     "typy-projektow",
     "marshmallow-challenge",
@@ -401,13 +387,13 @@
    "tytul": "Dzień 2 - promocja",
    "opis": "Całość drugiego dnia złożona z modułów.",
    "moduly": [
-    "otwarcie",
+    "organizacyjne:1-3",
     "odbiorcy",
     "promocja-na-zywo",
     "promocja-w-internecie",
     "zloty-krag",
     "bledy-w-promocji",
-    "karta-projektu"
+    "organizacyjne:13-13"
    ]
   }
  ]
