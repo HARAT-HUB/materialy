@@ -1,39 +1,31 @@
 # harat / materiały
 
-Prezentacje, wykłady i małe aplikacje w HTML. Strona działa na GitHub Pages, bez budowania i bez zależności.
+Prezentacje, materiały do druku i małe narzędzia w HTML. Strona: https://harat-hub.github.io/materialy/
+
+Działa na GitHub Pages, bez budowania i bez zależności. Każdy commit na `main` odświeża stronę w ciągu ~minuty.
 
 ## Struktura
 
 ```
-index.html          lista materiałów (wyszukiwarka + filtry)
-materialy.js        spis wszystkich wpisów - jedyny plik, który trzeba edytować
-prezentacje/<nazwa>/index.html
-apki/<nazwa>/index.html
+index.html                 strona główna (lista)
+styl.css                   wspólny wygląd listy
+materialy.js               spis wszystkiego - jedyny plik do edycji przy dodawaniu
+<zestaw>/index.html        strona zestawu (np. tkanki-kultury/)
+<zestaw>/<material>/index.html
 ```
 
-## Jak dodać prezentację
+## Dodanie materiału
 
-1. Wrzuć folder z prezentacją do `prezentacje/` (np. `prezentacje/archiday-2026/`). W środku musi być `index.html`, obrazki i reszta mogą leżeć obok.
-2. Dopisz wpis w `materialy.js`:
+1. Folder z `index.html` wrzuć do zestawu (np. `tkanki-kultury/nowa-rzecz/`) albo do nowego folderu w katalogu głównym.
+2. Dopisz wpis w `materialy.js` (`tytul`, `typ`, `rok`, `opis`, `link`, `zestaw`).
+3. Nowy zestaw: dopisz go w `ZESTAWY` i skopiuj `tkanki-kultury/index.html` do nowego folderu, zmieniając w nim `KEY`.
 
-```js
-{
-  typ: "prezentacja",
-  tytul: "Sąsiedztwo bez przymusu",
-  data: "2026-11-23",
-  gdzie: "Archiday, Warszawa",
-  opis: "Jedno zdanie o czym to jest.",
-  tagi: ["mieszkalnictwo", "lab60+"],
-  link: "prezentacje/archiday-2026/"
-},
-```
+Nazwy folderów: małe litery, bez polskich znaków i spacji.
 
-3. Zapisz zmiany na GitHubie (commit). Po minucie-dwóch strona się odświeży.
+## Tkanki Kultury
 
-Apki (np. quiz dla studentów) tak samo, tylko do folderu `apki/` i z `typ: "apka"`.
+- `narzedziownik/`, `spotkanie/` - prezentacje.
+- `karta-goscia/` - notatnik A5 (2 × A4 poziomo, składane). Miasto, datę, harmonogram i listę osób wpisuje się w panelu po lewej; dane zostają w przeglądarce, można je zapisać do pliku `.json`. Dane przykładowe: obiekt `PRZYKLAD` w pliku.
+- `test-cyfrowych-potrzeb/` - test A4. Treść w obiekcie `TEST` w pliku. Na ekranie liczy sumy i ranking, drukuje się na 5 stronach A4.
 
-Nazwy folderów: małe litery, bez polskich znaków i spacji (`soundscape-katowice`, nie `Soundscape Katowice`) - inaczej linki potrafią się rozjechać.
-
-## Podgląd lokalnie
-
-Wystarczy otworzyć `index.html` w przeglądarce (dwuklik).
+Listy uczestników z prawdziwymi mailami nie trafiają do repozytorium - wpisuje się je lokalnie w karcie.
