@@ -58,5 +58,21 @@ window.MATERIALY = [
     rok: "2026",
     opis: "Harmonogram, zasady, przerwy, speednetworking, podsumowanie.",
     link: "tkanki-kultury/spotkanie/"
+  },
+  {
+    zestaw: "inkubator-kultury-miejskiej",
+    tytul: "Dzień 1 - projekt i cel",
+    typ: "prezentacja",
+    rok: "2026",
+    opis: "Czym jest projekt, typy projektów, Marshmallow Challenge, cel główny i szczegółowe, metoda SMART.",
+    link: "inkubator-kultury-miejskiej/dzien-1/"
+  },
+  {
+    zestaw: "inkubator-kultury-miejskiej",
+    tytul: "Dzień 2 - promocja",
+    typ: "prezentacja",
+    rok: "2026",
+    opis: "Do kogo jest promocja, formy na żywo i w sieci, media społecznościowe, złoty krąg, błędy w promocji.",
+    link: "inkubator-kultury-miejskiej/dzien-2/"
   }
 ];

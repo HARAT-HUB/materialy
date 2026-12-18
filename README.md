@@ -11,7 +11,7 @@ GitHub Pages, bez budowania i bez zależności. Każdy commit na `main` odświe�
 2. **Jeden materiał = jeden folder z `index.html`.** Nazwy folderów: małe litery, bez polskich znaków i spacji, słowa łączone `-`.
 3. **Spis jest w jednym miejscu: `materialy.js`.** Strona główna i strony zestawów budują się z niego same. Nie edytujesz list w HTML.
 4. **Wspólne rzeczy są w `wspolne/`** (wygląd, skrypt listy, odtwarzacz prezentacji z obrazków). Nie kopiujesz ich do folderów.
-5. **Gotowe szablony są w `_szablony/`.** Nowy zestaw albo nową prezentację zaczynasz od kopii szablonu.
+5. **Szablon strony zestawu jest w `_szablony/`, a skrypty pomocnicze w `narzedzia/`.**
 6. **Bez danych osób trzecich.** Listy uczestników, maile i telefony innych osób nie trafiają do repozytorium. Karty z danymi wypełnia się lokalnie w przeglądarce.
 
 ## Struktura
@@ -22,10 +22,11 @@ materialy.js                    spis zestawów i materiałów
 wspolne/
   styl.css                      wygląd list
   lista.js                      budowanie list z materialy.js
-  pokaz.js                      odtwarzacz prezentacji z obrazków (Figma → JPG)
+  pokaz.js                      odtwarzacz prezentacji z obrazków (Figma → PNG)
+narzedzia/
+  obrazki-do-html.py            składa slajdy-obrazki w JEDEN plik HTML
 _szablony/
   zestaw.html                   strona nowego zestawu
-  pokaz.html                    prezentacja z obrazków
 tkanki-kultury/                 zestaw
   index.html                    strona zestawu (z szablonu)
   assets/                       logotypy itp. wspólne dla zestawu
@@ -33,15 +34,23 @@ tkanki-kultury/                 zestaw
   karta-goscia/index.html       druk A4, edytowalny w przeglądarce
   ...
 inkubator-kultury-miejskiej/    zestaw
-  dzien-1/index.html + slajdy/  prezentacja z obrazków
-  dzien-2/...
+  dzien-1/index.html            prezentacja - jeden plik, slajdy w środku
+  dzien-2/index.html
 ```
 
 ## Jak dodać…
 
 **Prezentację HTML:** folder `<zestaw>/<nazwa>/index.html` + wpis w `materialy.js`.
 
-**Prezentację z Figmy (obrazki):** skopiuj `_szablony/pokaz.html` jako `<zestaw>/<nazwa>/index.html`, slajdy wrzuć do `<zestaw>/<nazwa>/slajdy/` jako `001.jpg`, `002.jpg`…, ustaw `slajdy:` na ich liczbę, dopisz wpis w `materialy.js`. Sterowanie: strzałki, klik, swipe, `F` pełny ekran, `G` siatka slajdów.
+**Prezentację z Figmy:** wyeksportuj ramki jako PNG (Cmd+A → Export → PNG 1x), a potem:
+
+```
+python3 narzedzia/obrazki-do-html.py --tytul "Tytuł" --wyjscie <zestaw>/<nazwa>/index.html --folder ~/Downloads/eksport --lista kolejnosc.txt
+```
+
+`kolejnosc.txt` = nazwy plików w kolejności slajdów, jedna na linię (bez listy kolejność bierzesz z argumentów). Wychodzi jeden plik HTML ze slajdami w środku (WebP), działa też offline. Dopisz wpis w `materialy.js`. Sterowanie: strzałki, klik, swipe, `F` pełny ekran, `G` siatka slajdów.
+
+Zasada: **jedna prezentacja = jeden plik**, bez folderów z setkami obrazków.
 
 **Nowy zestaw:** dopisz go w `ZESTAWY` w `materialy.js`, skopiuj `_szablony/zestaw.html` do `<klucz>/index.html` i zamień `KLUCZ-ZESTAWU` na klucz.
 
