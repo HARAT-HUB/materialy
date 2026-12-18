@@ -6,7 +6,7 @@ Buduje wszystkie moduły i zestawienia zestawu na podstawie jego pliku moduly.js
 
 moduly.json:
   "moduly":      [{"slug", "tytul", "opis", "ramki": [nazwy ramek z Figmy = nazwy plików .png]}]
-  "zestawienia": [{"slug", "tytul", "opis", "moduly": [slugi modułów po kolei]}]
+  "zestawienia": [{"slug", "tytul", "opis", "moduly": [slugi modułów po kolei; "slug:5-12" = tylko te slajdy]}]
 Każdy moduł trafia do <zestaw>/<slug>/index.html, każde zestawienie tak samo.
 Po zmianie podziału wystarczy poprawić moduly.json i uruchomić skrypt jeszcze raz.
 """
@@ -33,7 +33,7 @@ def main():
     for z in spec.get("zestawienia", []):
         subprocess.run([sys.executable, os.path.join(TU, "polacz.py"),
                         "--tytul", przed + z["tytul"], "--wyjscie", os.path.join(x.zestaw, z["slug"], "index.html")] +
-                       [os.path.join(x.zestaw, s, "index.html") for s in z["moduly"]], check=True)
+                       [os.path.join(x.zestaw, s.split(":")[0], "index.html") + (":" + s.split(":")[1] if ":" in s else "") for s in z["moduly"]], check=True)
 
 if __name__ == "__main__":
     main()
