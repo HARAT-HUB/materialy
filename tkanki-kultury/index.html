@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tkanki Kultury - materiały</title>
+<link rel="stylesheet" href="../styl.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="name" href="../">harat</a>
+    <span class="muted">/ Tkanki Kultury</span>
+  </header>
+
+  <p class="intro" id="opis"></p>
+  <div id="list"></div>
+
+  <div class="funding"><img src="assets/logotypy-nowefio.png" alt="Sfinansowano ze środków Narodowego Instytutu Wolności - Centrum Rozwoju Społeczeństwa Obywatelskiego w ramach Rządowego Programu Fundusz Inicjatyw Obywatelskich NOWEFIO na lata 2021-2030"></div>
+
+  <footer class="foot muted">
+    <a class="back" href="../">← wszystkie materiały</a>
+    <a href="https://github.com/HARAT-HUB/materialy/tree/main/tkanki-kultury">źródło</a>
+  </footer>
+</main>
+
+<script src="../materialy.js"></script>
+<script>
+(function () {
+  var KEY = "tkanki-kultury", z = (window.ZESTAWY || {})[KEY] || {};
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  document.getElementById("opis").textContent = z.opis || "";
+  var items = (window.MATERIALY || []).filter(function (i) { return i.zestaw === KEY; });
+  document.getElementById("list").innerHTML = '<section class="group"><ul>' + items.map(function (i) {
+    var href = String(i.link).indexOf(z.link) === 0 ? i.link.slice(z.link.length) : "../" + i.link;
+    return '<li><a class="row" href="' + esc(href) + '"><span class="t">' + esc(i.tytul) + '</span><span class="m">' +
+      esc([i.typ, i.rok].filter(Boolean).join(" · ")) + '</span>' + (i.opis ? '<span class="d">' + esc(i.opis) + '</span>' : '') + '</a></li>';
+  }).join("") + '</ul></section>';
+})();
+</script>
+</body>
+</html>
