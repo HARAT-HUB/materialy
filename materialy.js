@@ -77,19 +77,11 @@ window.MATERIALY = [
   },
   {
     zestaw: "inkubator-kultury-miejskiej",
-    tytul: "Otwarcie: tytuł, antyRAMA, finansowanie",
+    tytul: "Plansze organizacyjne",
     typ: "moduł",
     rok: "2026",
-    opis: "Plansze otwierające każdy dzień warsztatów. 3 slajdy.",
-    link: "inkubator-kultury-miejskiej/otwarcie/"
-  },
-  {
-    zestaw: "inkubator-kultury-miejskiej",
-    tytul: "Harmonogramy i przerwy",
-    typ: "moduł",
-    rok: "2026",
-    opis: "Harmonogram dnia 1 i dnia 2 oraz plansze przerw. 9 slajdów.",
-    link: "inkubator-kultury-miejskiej/harmonogramy/"
+    opis: "Otwarcie (tytuł, antyRAMA, finansowanie: slajdy 1-3), harmonogramy i przerwy (4-12), karta projektu (13).",
+    link: "inkubator-kultury-miejskiej/organizacyjne/"
   },
   {
     zestaw: "inkubator-kultury-miejskiej",
@@ -170,13 +162,5 @@ window.MATERIALY = [
     rok: "2026",
     opis: "Mówimy o sobie, piszemy jak w grancie, zapraszamy za późno… i ćwiczenie: co jest ważne dla odbiorców. 9 slajdów.",
     link: "inkubator-kultury-miejskiej/bledy-w-promocji/"
-  },
-  {
-    zestaw: "inkubator-kultury-miejskiej",
-    tytul: "Karta projektu",
-    typ: "moduł",
-    rok: "2026",
-    opis: "Ćwiczenie zamykające: karta projektu. 1 slajd.",
-    link: "inkubator-kultury-miejskiej/karta-projektu/"
   }
 ];
